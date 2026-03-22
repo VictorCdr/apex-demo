@@ -1,1040 +1,387 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apex — AI Training Coach</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-–bg:       #080808;
-–s1:       #0f0f0f;
-–s2:       #161616;
-–s3:       #1e1e1e;
-–border:   #272727;
-–border2:  #333;
-–text:     #f0ebe2;
-–muted:    #6b6560;
-–dim:      #3a3530;
-–gold:     #c9a55a;
-–gold2:    #8a6d2e;
-–gold3:    #2a1f08;
-–red:      #c05050;
-–red2:     #3a1010;
-–green:    #50a06a;
-–green2:   #0f2e1a;
-–blue:     #4a80c0;
-–blue2:    #0f2040;
-–phone-w:  375px;
-–phone-h:  780px;
-}
-
-html, body {
-background: var(–bg);
-color: var(–text);
-font-family: ‘DM Sans’, sans-serif;
-min-height: 100vh;
-overflow-x: hidden;
-}
-
-/* ── BACKGROUND GRAIN ── */
-body::before {
-content: ‘’;
-position: fixed; inset: 0;
-background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
-pointer-events: none; z-index: 0; opacity: 0.6;
-}
-
-/* ── LANDING ── */
-.landing {
-position: relative; z-index: 1;
-min-height: 100vh;
-display: flex; flex-direction: column;
-}
-
-/* ── NAV ── */
-nav {
-display: flex; justify-content: space-between; align-items: center;
-padding: 24px 48px;
-border-bottom: 1px solid var(–border);
-}
-.nav-logo {
-font-family: ‘Playfair Display’, serif;
-font-size: 22px; font-weight: 700;
-color: var(–text); letter-spacing: -0.5px;
-}
-.nav-logo span { color: var(–gold); }
-.nav-links { display: flex; gap: 32px; align-items: center; }
-.nav-links a {
-color: var(–muted); text-decoration: none;
-font-size: 13px; letter-spacing: 0.03em;
-transition: color 0.2s;
-}
-.nav-links a:hover { color: var(–text); }
-.nav-cta {
-background: var(–gold); color: var(–bg);
-border: none; border-radius: 4px;
-padding: 8px 18px; font-size: 13px;
-font-weight: 600; cursor: pointer;
-font-family: ‘DM Sans’, sans-serif;
-letter-spacing: 0.02em;
-transition: opacity 0.2s;
-}
-.nav-cta:hover { opacity: 0.85; }
-
-/* ── HERO ── */
-.hero {
-flex: 1;
-display: grid; grid-template-columns: 1fr 1fr;
-gap: 0; align-items: center;
-padding: 80px 48px 40px;
-max-width: 1200px; margin: 0 auto; width: 100%;
-}
-
-.hero-left { padding-right: 60px; }
-
-.hero-badge {
-display: inline-flex; align-items: center; gap: 6px;
-background: var(–gold3); border: 1px solid var(–gold2);
-border-radius: 20px; padding: 4px 12px;
-font-size: 11px; color: var(–gold);
-letter-spacing: 0.08em; text-transform: uppercase;
-font-weight: 600; margin-bottom: 28px;
-}
-.hero-badge::before {
-content: ‘’; width: 6px; height: 6px;
-background: var(–gold); border-radius: 50%;
-animation: pulse 2s infinite;
-}
-@keyframes pulse {
-0%, 100% { opacity: 1; transform: scale(1); }
-50% { opacity: 0.5; transform: scale(0.8); }
-}
-
-.hero-title {
-font-family: ‘Playfair Display’, serif;
-font-size: clamp(38px, 4vw, 58px);
-font-weight: 700; line-height: 1.1;
-letter-spacing: -1px; color: var(–text);
-margin-bottom: 20px;
-}
-.hero-title em {
-font-style: italic; color: var(–gold);
-}
-
-.hero-sub {
-font-size: 16px; color: var(–muted);
-line-height: 1.65; margin-bottom: 36px;
-font-weight: 300;
-}
-
-.hero-actions { display: flex; gap: 12px; align-items: center; }
-.btn-primary {
-background: var(–gold); color: var(–bg);
-border: none; border-radius: 6px;
-padding: 12px 24px; font-size: 14px;
-font-weight: 600; cursor: pointer;
-font-family: ‘DM Sans’, sans-serif;
-transition: all 0.2s; letter-spacing: 0.02em;
-}
-.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-.btn-ghost {
-background: transparent; color: var(–muted);
-border: 1px solid var(–border2); border-radius: 6px;
-padding: 12px 24px; font-size: 14px;
-font-weight: 500; cursor: pointer;
-font-family: ‘DM Sans’, sans-serif;
-transition: all 0.2s;
-}
-.btn-ghost:hover { color: var(–text); border-color: var(–muted); }
-
-.hero-stats {
-display: flex; gap: 32px; margin-top: 48px;
-padding-top: 32px; border-top: 1px solid var(–border);
-}
-.stat-item { }
-.stat-num {
-font-family: ‘DM Mono’, monospace;
-font-size: 24px; font-weight: 500;
-color: var(–text); letter-spacing: -0.5px;
-}
-.stat-label {
-font-size: 11px; color: var(–muted);
-letter-spacing: 0.06em; text-transform: uppercase;
-margin-top: 2px;
-}
-
-/* ── PHONE MOCKUP ── */
-.hero-right {
-display: flex; justify-content: center; align-items: center;
-position: relative;
-}
-
-.phone-wrap {
-position: relative;
-animation: float 4s ease-in-out infinite;
-}
-@keyframes float {
-0%, 100% { transform: translateY(0px); }
-50% { transform: translateY(-12px); }
-}
-
-.phone-glow {
-position: absolute; inset: -40px;
-background: radial-gradient(ellipse at 50% 60%, rgba(201,165,90,0.12) 0%, transparent 70%);
-pointer-events: none;
-}
-
-.phone {
-width: var(–phone-w);
-height: var(–phone-h);
-background: var(–s1);
-border-radius: 44px;
-border: 1.5px solid var(–border2);
-overflow: hidden;
-position: relative;
-box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04) inset;
-}
-
-/* notch */
-.phone::before {
-content: ‘’;
-position: absolute; top: 0; left: 50%;
-transform: translateX(-50%);
-width: 120px; height: 32px;
-background: var(–bg);
-border-radius: 0 0 20px 20px;
-z-index: 10;
-}
-
-.phone-screen {
-width: 100%; height: 100%;
-overflow: hidden; position: relative;
-}
-
-/* ── SCREEN SLIDER ── */
-.screens-track {
-display: flex;
-width: 300%;
-height: 100%;
-transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.screen {
-width: var(–phone-w);
-height: var(–phone-h);
-flex-shrink: 0;
-overflow-y: auto;
-overflow-x: hidden;
-scrollbar-width: none;
-padding-top: 40px;
-}
-.screen::-webkit-scrollbar { display: none; }
-
-/* ── SCREEN NAV DOTS ── */
-.screen-dots {
-position: absolute; bottom: 20px; left: 50%;
-transform: translateX(-50%);
-display: flex; gap: 6px; z-index: 20;
-}
-.dot {
-width: 6px; height: 6px; border-radius: 3px;
-background: var(–dim); cursor: pointer;
-transition: all 0.25s;
-}
-.dot.active { width: 18px; background: var(–gold); }
-
-/* ── PHONE STATUS BAR ── */
-.status-bar {
-position: absolute; top: 0; left: 0; right: 0;
-height: 40px; z-index: 9;
-display: flex; justify-content: space-between; align-items: center;
-padding: 8px 24px 0;
-font-family: ‘DM Mono’, monospace; font-size: 11px;
-color: var(–text);
-}
-
-/* ── SCREEN 1: TODAY ── */
-.s1-header {
-padding: 8px 20px 16px;
-border-bottom: 1px solid var(–border);
-}
-.s1-greeting {
-font-size: 11px; color: var(–muted);
-letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;
-}
-.s1-title {
-font-family: ‘Playfair Display’, serif;
-font-size: 22px; font-weight: 700;
-letter-spacing: -0.5px;
-}
-.s1-sub { font-size: 12px; color: var(–muted); margin-top: 2px; }
-
-.readiness-card {
-margin: 14px 16px;
-background: linear-gradient(135deg, #1a1200, #0f1a0a);
-border: 1px solid var(–gold2);
-border-radius: 14px; padding: 16px;
-position: relative; overflow: hidden;
-}
-.readiness-card::before {
-content: ‘’;
-position: absolute; top: -30px; right: -30px;
-width: 100px; height: 100px;
-background: radial-gradient(circle, rgba(201,165,90,0.15) 0%, transparent 70%);
-}
-.readiness-label {
-font-size: 10px; color: var(–gold);
-letter-spacing: 0.1em; text-transform: uppercase;
-font-weight: 600; margin-bottom: 6px;
-}
-.readiness-row {
-display: flex; justify-content: space-between; align-items: flex-end;
-}
-.readiness-score {
-font-family: ‘DM Mono’, monospace;
-font-size: 48px; font-weight: 500;
-color: var(–gold); line-height: 1;
-}
-.readiness-score span { font-size: 18px; color: var(–gold2); }
-.readiness-metrics { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-.rm { font-size: 11px; color: var(–muted); }
-.rm strong { color: var(–text); font-weight: 500; }
-.readiness-msg {
-font-size: 12px; color: var(–text);
-margin-top: 10px; line-height: 1.5; opacity: 0.8;
-}
-
-.section-label {
-padding: 12px 16px 6px;
-font-size: 10px; color: var(–muted);
-letter-spacing: 0.1em; text-transform: uppercase;
-font-weight: 600;
-}
-
-.session-card {
-margin: 0 16px 8px;
-background: var(–s2);
-border: 1px solid var(–border);
-border-radius: 12px; padding: 14px;
-cursor: pointer; transition: all 0.2s;
-position: relative; overflow: hidden;
-}
-.session-card:hover { border-color: var(–border2); background: var(–s3); }
-.session-card.featured {
-border-color: var(–gold2);
-background: linear-gradient(135deg, var(–s2), #1a1500);
-}
-.session-card .sc-accent {
-position: absolute; left: 0; top: 0; bottom: 0;
-width: 3px; border-radius: 12px 0 0 12px;
-}
-.sc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.sc-badge {
-font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
-text-transform: uppercase; padding: 2px 8px;
-border-radius: 3px;
-}
-.sc-time { font-size: 11px; color: var(–muted); font-family: ‘DM Mono’, monospace; }
-.sc-name { font-size: 14px; font-weight: 600; color: var(–text); margin-bottom: 4px; }
-.sc-detail { font-size: 12px; color: var(–muted); line-height: 1.4; }
-.sc-metrics { display: flex; gap: 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(–border); }
-.sc-metric { font-size: 11px; color: var(–muted); }
-.sc-metric strong { color: var(–text); font-size: 13px; display: block; font-family: ‘DM Mono’, monospace; }
-
-.log-btn {
-width: calc(100% - 32px); margin: 4px 16px 16px;
-background: var(–gold); color: var(–bg);
-border: none; border-radius: 10px; padding: 13px;
-font-size: 14px; font-weight: 700;
-font-family: ‘DM Sans’, sans-serif;
-cursor: pointer; letter-spacing: 0.02em;
-transition: all 0.15s;
-}
-.log-btn:active { transform: scale(0.98); }
-
-/* ── SCREEN 2: COACH ── */
-.coach-header {
-padding: 8px 20px 14px;
-border-bottom: 1px solid var(–border);
-display: flex; align-items: center; gap: 10px;
-}
-.coach-avatar {
-width: 36px; height: 36px; border-radius: 50%;
-background: linear-gradient(135deg, var(–gold3), var(–gold2));
-border: 1px solid var(–gold2);
-display: flex; align-items: center; justify-content: center;
-font-size: 14px;
-}
-.coach-info { flex: 1; }
-.coach-name { font-size: 14px; font-weight: 600; }
-.coach-status { font-size: 11px; color: var(–green); display: flex; align-items: center; gap: 4px; }
-.coach-status::before { content: ‘●’; font-size: 8px; }
-
-.chat-area { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-
-.msg { max-width: 88%; }
-.msg.coach { align-self: flex-start; }
-.msg.user { align-self: flex-end; }
-
-.msg-bubble {
-padding: 10px 14px; border-radius: 14px;
-font-size: 13px; line-height: 1.55;
-}
-.msg.coach .msg-bubble {
-background: var(–s2); border: 1px solid var(–border);
-color: var(–text); border-radius: 4px 14px 14px 14px;
-}
-.msg.user .msg-bubble {
-background: var(–gold2); color: var(–text);
-border-radius: 14px 4px 14px 14px;
-}
-.msg-meta { font-size: 10px; color: var(–dim); margin-top: 3px; padding: 0 4px; }
-
-.insight-card {
-background: var(–s2); border: 1px solid var(–border);
-border-left: 3px solid var(–gold);
-border-radius: 0 10px 10px 0;
-padding: 10px 12px; margin: 4px 0;
-}
-.insight-label {
-font-size: 9px; color: var(–gold);
-letter-spacing: 0.1em; text-transform: uppercase;
-font-weight: 700; margin-bottom: 4px;
-}
-.insight-text { font-size: 12px; color: var(–text); line-height: 1.5; }
-
-.adjustment-card {
-background: var(–s2); border: 1px solid #2a2000;
-border-radius: 10px; padding: 12px; margin: 4px 0;
-}
-.adj-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-.adj-badge {
-font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
-background: #2a1500; color: #c07030;
-padding: 2px 7px; border-radius: 3px; text-transform: uppercase;
-}
-.adj-title { font-size: 13px; font-weight: 600; color: var(–text); }
-.adj-detail { font-size: 12px; color: var(–muted); margin-bottom: 10px; line-height: 1.4; }
-.adj-actions { display: flex; gap: 8px; }
-.adj-apply {
-flex: 1; background: #2a1500; color: #c07030;
-border: 1px solid #3a2000; border-radius: 7px;
-padding: 8px; font-size: 12px; font-weight: 600;
-cursor: pointer; font-family: ‘DM Sans’, sans-serif;
-transition: all 0.15s;
-}
-.adj-dismiss {
-background: transparent; color: var(–dim);
-border: 1px solid var(–border); border-radius: 7px;
-padding: 8px 12px; font-size: 12px;
-cursor: pointer; font-family: ‘DM Sans’, sans-serif;
-}
-
-.chat-input-row {
-position: sticky; bottom: 0;
-background: var(–s1);
-border-top: 1px solid var(–border);
-padding: 10px 16px;
-display: flex; gap: 8px; align-items: center;
-}
-.chat-input {
-flex: 1; background: var(–s2);
-border: 1px solid var(–border); border-radius: 20px;
-padding: 9px 14px; font-size: 13px;
-color: var(–text); font-family: ‘DM Sans’, sans-serif;
-outline: none;
-}
-.chat-input::placeholder { color: var(–dim); }
-.chat-send {
-width: 34px; height: 34px; border-radius: 50%;
-background: var(–gold); border: none; cursor: pointer;
-display: flex; align-items: center; justify-content: center;
-font-size: 14px; transition: opacity 0.15s;
-}
-
-/* ── SCREEN 3: WEEK ── */
-.week-header { padding: 8px 20px 14px; border-bottom: 1px solid var(–border); }
-.week-title-row { display: flex; justify-content: space-between; align-items: center; }
-.week-title { font-family: ‘Playfair Display’, serif; font-size: 20px; font-weight: 700; }
-.week-phase { font-size: 10px; color: var(–gold); letter-spacing: 0.08em; text-transform: uppercase; background: var(–gold3); border: 1px solid var(–gold2); border-radius: 10px; padding: 2px 8px; }
-.week-sub { font-size: 12px; color: var(–muted); margin-top: 3px; }
-
-.load-chart { margin: 14px 16px; background: var(–s2); border: 1px solid var(–border); border-radius: 12px; padding: 14px; }
-.load-chart-label { font-size: 10px; color: var(–muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; display: flex; justify-content: space-between; }
-.bars { display: flex; gap: 4px; align-items: flex-end; height: 52px; }
-.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.bar {
-width: 100%; border-radius: 3px 3px 0 0;
-transition: all 0.3s; position: relative;
-}
-.bar-day { font-size: 9px; color: var(–dim); font-family: ‘DM Mono’, monospace; }
-.acwr-line {
-display: flex; justify-content: space-between; align-items: center;
-margin-top: 10px; padding-top: 10px; border-top: 1px solid var(–border);
-}
-.acwr-label { font-size: 11px; color: var(–muted); }
-.acwr-val { font-family: ‘DM Mono’, monospace; font-size: 13px; color: var(–green); font-weight: 500; }
-
-.week-days { padding: 0 16px; }
-.day-row {
-display: flex; align-items: center; gap: 10px;
-padding: 11px 0; border-bottom: 1px solid var(–border);
-cursor: pointer;
-}
-.day-row:last-child { border-bottom: none; }
-.day-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.day-name { font-size: 11px; color: var(–muted); width: 26px; font-family: ‘DM Mono’, monospace; }
-.day-content { flex: 1; }
-.day-type { font-size: 13px; font-weight: 500; color: var(–text); }
-.day-detail { font-size: 11px; color: var(–muted); margin-top: 1px; }
-.day-right { display: flex; align-items: center; gap: 8px; }
-.day-km { font-size: 12px; color: var(–muted); font-family: ‘DM Mono’, monospace; }
-.day-status { font-size: 12px; font-weight: 700; }
-
-/* ── FEATURE STRIP ── */
-.features {
-position: relative; z-index: 1;
-border-top: 1px solid var(–border);
-padding: 60px 48px;
-background: var(–s1);
-}
-.features-inner { max-width: 1200px; margin: 0 auto; }
-.features-label {
-font-size: 10px; letter-spacing: 0.12em; color: var(–gold);
-text-transform: uppercase; font-weight: 600; margin-bottom: 40px;
-}
-.features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-.feature-item { }
-.feature-icon { font-size: 22px; margin-bottom: 12px; }
-.feature-name { font-size: 14px; font-weight: 600; color: var(–text); margin-bottom: 6px; }
-.feature-desc { font-size: 13px; color: var(–muted); line-height: 1.55; }
-
-/* ── DEVICE STRIP ── */
-.devices {
-position: relative; z-index: 1;
-border-top: 1px solid var(–border);
-padding: 40px 48px;
-display: flex; align-items: center;
-justify-content: center; gap: 48px;
-}
-.devices-label { font-size: 12px; color: var(–dim); letter-spacing: 0.06em; }
-.device-logos { display: flex; gap: 32px; align-items: center; }
-.device-logo {
-font-size: 12px; color: var(–muted);
-letter-spacing: 0.08em; text-transform: uppercase;
-font-weight: 600; opacity: 0.6;
-transition: opacity 0.2s;
-}
-.device-logo:hover { opacity: 1; }
-
-/* ── SCREEN SELECTOR (outside phone) ── */
-.screen-selector {
-display: flex; flex-direction: column; gap: 10px;
-margin-left: 20px;
-}
-.sel-btn {
-background: var(–s2); border: 1px solid var(–border);
-border-radius: 8px; padding: 10px 14px;
-font-size: 11px; color: var(–muted);
-cursor: pointer; font-family: ‘DM Sans’, sans-serif;
-text-align: left; transition: all 0.2s; white-space: nowrap;
-letter-spacing: 0.02em;
-}
-.sel-btn.active {
-border-color: var(–gold2); background: var(–gold3);
-color: var(–gold);
-}
-.sel-btn:hover:not(.active) { border-color: var(–border2); color: var(–text); }
-
-/* ── FOOTER ── */
-footer {
-position: relative; z-index: 1;
-border-top: 1px solid var(–border);
-padding: 24px 48px;
-display: flex; justify-content: space-between; align-items: center;
-}
-.footer-brand { font-family: ‘Playfair Display’, serif; font-size: 16px; font-weight: 700; }
-.footer-brand span { color: var(–gold); }
-.footer-note { font-size: 12px; color: var(–dim); }
-.footer-tagline { font-size: 12px; color: var(–muted); font-style: italic; }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-from { opacity: 0; transform: translateY(16px); }
-to   { opacity: 1; transform: translateY(0); }
-}
-.hero-left > * { animation: fadeUp 0.5s both; }
-.hero-left > *:nth-child(1) { animation-delay: 0.05s; }
-.hero-left > *:nth-child(2) { animation-delay: 0.15s; }
-.hero-left > *:nth-child(3) { animation-delay: 0.25s; }
-.hero-left > *:nth-child(4) { animation-delay: 0.35s; }
-.hero-left > *:nth-child(5) { animation-delay: 0.45s; }
-.hero-right { animation: fadeUp 0.6s 0.2s both; }
-
-/* typing indicator */
-.typing { display: flex; gap: 4px; padding: 10px 14px; }
-.typing span {
-width: 6px; height: 6px; border-radius: 50%;
-background: var(–muted); animation: blink 1.2s infinite;
-}
-.typing span:nth-child(2) { animation-delay: 0.2s; }
-.typing span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes blink {
-0%, 100% { opacity: 0.3; transform: scale(0.8); }
-50% { opacity: 1; transform: scale(1); }
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080808;--s1:#101010;--s2:#181818;--s3:#202020;--border:#282828;--border2:#363636;--text:#f0ebe2;--muted:#686360;--dim:#383330;--gold:#c9a55a;--gold2:#7a6028;--gold3:#201800;--red:#c05050;--red2:#280e0e;--green:#50a06a;--green2:#0c2818;--blue:#4a80c0;--blue2:#0c2038;--orange:#c07030;--orange2:#281408}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.5}
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,8,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;letter-spacing:-0.5px}
+.logo span{color:var(--gold)}
+.nav-btn{background:var(--gold);color:#080808;border:none;border-radius:5px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.hero{text-align:center;padding:64px 20px 56px;max-width:640px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--gold3);border:1px solid var(--gold2);border-radius:20px;padding:5px 14px;font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:24px}
+.badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,8vw,58px);font-weight:700;line-height:1.1;letter-spacing:-1.5px;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px;font-weight:300}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+.btn-p{background:var(--gold);color:#080808;border:none;border-radius:6px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-g{background:transparent;color:var(--muted);border:1px solid var(--border2);border-radius:6px;padding:12px 24px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.stats{display:flex;justify-content:center;gap:40px;padding-top:28px;border-top:1px solid var(--border)}
+.stat-n{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;letter-spacing:-1px}
+.stat-l{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.demo-section{background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec-hd{text-align:center;padding:48px 20px 28px}
+.sec-lbl{font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.sec-ttl{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,32px);font-weight:700;letter-spacing:-.5px}
+.tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:13px 18px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:6px}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.panel{display:none}.panel.on{display:block}
+.wrap{max-width:460px;margin:0 auto;padding:20px 16px 40px}
+.r-card{background:linear-gradient(135deg,#181400,#0c140a);border:1px solid var(--gold2);border-radius:16px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
+.r-card::after{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(201,165,90,.12) 0%,transparent 70%);pointer-events:none}
+.r-lbl{font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.r-row{display:flex;justify-content:space-between;align-items:flex-end}
+.r-score{font-family:'DM Mono',monospace;font-size:52px;line-height:1;color:var(--gold);font-weight:500}
+.r-score sup{font-size:18px;color:var(--gold2)}
+.r-mets{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.r-met{font-size:12px;color:var(--muted)}
+.r-met strong{color:var(--text);font-weight:500}
+.r-msg{font-size:13px;color:var(--text);opacity:.75;margin-top:10px;line-height:1.5}
+.plbl{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin:18px 0 10px}
+.scard{background:var(--s2);border:1px solid var(--border);border-left:3px solid var(--border2);border-radius:12px;padding:15px;margin-bottom:10px}
+.scard.feat{border-left-color:var(--gold);background:linear-gradient(135deg,var(--s2),#1a1600)}
+.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sc-badge{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.sc-time{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+.sc-nm{font-size:15px;font-weight:600;margin-bottom:4px}
+.sc-dt{font-size:13px;color:var(--muted);line-height:1.45}
+.sc-mets{display:flex;gap:18px;margin-top:11px;padding-top:11px;border-top:1px solid var(--border)}
+.sc-m{font-size:11px;color:var(--muted)}
+.sc-m strong{display:block;font-family:'DM Mono',monospace;font-size:14px;color:var(--text);margin-bottom:1px}
+.log-btn{width:100%;margin-top:4px;background:var(--gold);color:#080808;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer}
+.c-hd{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--border);position:sticky;top:54px;background:var(--s1);z-index:5}
+.c-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--gold2));border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.c-nm{font-size:15px;font-weight:600}
+.c-st{font-size:11px;color:var(--green);display:flex;align-items:center;gap:5px;margin-top:1px}
+.c-st::before{content:'●';font-size:7px}
+.chat{padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{}
+.msg.c{max-width:90%}
+.msg.u{max-width:82%;margin-left:auto}
+.bbl{padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.55}
+.msg.c .bbl{background:var(--s2);border:1px solid var(--border);border-radius:4px 16px 16px 16px}
+.msg.u .bbl{background:var(--gold2);color:var(--text);border-radius:16px 4px 16px 16px}
+.mt{font-size:10px;color:var(--dim);margin-top:4px;padding:0 4px}
+.ins{background:var(--s2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 14px}
+.ins-l{font-size:9px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.ins-t{font-size:13px;color:var(--text);line-height:1.55}
+.adj{background:var(--s2);border:1px solid #302000;border-radius:12px;padding:14px}
+.adj-tp{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.adj-pill{font-size:9px;font-weight:700;letter-spacing:.08em;background:var(--orange2);color:var(--orange);padding:2px 8px;border-radius:3px;text-transform:uppercase}
+.adj-nm{font-size:14px;font-weight:600}
+.adj-tx{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.adj-bts{display:flex;gap:8px}
+.btn-apply{flex:1;background:var(--orange2);color:var(--orange);border:1px solid #402800;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-apply.applied{background:var(--green2);color:var(--green);border-color:#1a4a2a}
+.btn-dis{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.pat{background:var(--s3);border:1px solid var(--border);border-radius:12px;padding:14px}
+.pat-l{font-size:9px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.pat-t{font-size:13px;color:var(--text);line-height:1.55}
+.cin{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);background:var(--s1);position:sticky;bottom:0}
+.cinput{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:22px;padding:10px 16px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+.cinput::placeholder{color:var(--dim)}
+.csend{width:38px;height:38px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;font-size:15px;flex-shrink:0}
+.w-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.w-wk{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:-.5px}
+.w-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.w-ph{font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;background:var(--gold3);border:1px solid var(--gold2);border-radius:20px;padding:4px 12px;font-weight:600}
+.lcard{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:18px}
+.l-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.l-lbl{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.acwr{font-family:'DM Mono',monospace;font-size:12px;color:var(--green);font-weight:500;display:flex;align-items:center;gap:5px}
+.acwr-d{width:7px;height:7px;background:var(--green);border-radius:50%}
+.bars{display:flex;gap:5px;align-items:flex-end;height:56px;margin-bottom:8px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bar{width:100%;border-radius:4px 4px 0 0;min-height:4px}
+.bd{font-size:9px;color:var(--dim);font-family:'DM Mono',monospace}
+.l-bot{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.l-tot{font-family:'DM Mono',monospace;font-size:14px;color:var(--text);font-weight:500}
+.dlist{display:flex;flex-direction:column}
+.drow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.drow:last-child{border-bottom:none}
+.drow.td{background:var(--s2);margin:0 -16px;padding:13px 16px}
+.ddot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dd{font-size:10px;color:var(--muted);width:28px;font-family:'DM Mono',monospace;letter-spacing:.05em;flex-shrink:0}
+.dinfo{flex:1;min-width:0}
+.dtype{font-size:14px;font-weight:500}
+.dsub{font-size:11px;color:var(--muted);margin-top:1px}
+.dr{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.dkm{font-size:12px;color:var(--muted);font-family:'DM Mono',monospace}
+.dst{font-size:14px;font-weight:700}
+.feats{background:var(--s1);border-top:1px solid var(--border);padding:48px 20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:0 auto}
+@media(min-width:600px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.feat{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:18px 14px}
+.fi{font-size:22px;margin-bottom:10px}
+.fn{font-size:13px;font-weight:600;margin-bottom:5px}
+.fd{font-size:12px;color:var(--muted);line-height:1.55}
+.devs{border-top:1px solid var(--border);padding:24px 20px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.devs-lbl{font-size:11px;color:var(--dim);letter-spacing:.06em}
+.dpills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dp{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:5px 12px}
+footer{border-top:1px solid var(--border);padding:22px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.flogo{font-family:'Playfair Display',serif;font-size:16px;font-weight:700}
+.flogo span{color:var(--gold)}
+.fr{font-size:11px;color:var(--dim);text-align:right}
 </style>
-
 </head>
 <body>
-
-<!-- NAV -->
-
 <nav>
-  <div class="nav-logo">AP<span>E</span>X</div>
-  <div class="nav-links">
-    <a href="#">Product</a>
-    <a href="#">Athletes</a>
-    <a href="#">Science</a>
-    <button class="nav-cta" onclick="scrollToPhone()">See the Demo</button>
-  </div>
+  <div class="logo">AP<span>E</span>X</div>
+  <button class="nav-btn" onclick="document.querySelector('.demo-section').scrollIntoView({behavior:'smooth'})">See Demo</button>
 </nav>
 
-<!-- LANDING -->
-
-<section class="landing">
+<section>
   <div class="hero">
-    <div class="hero-left">
-      <div class="hero-badge">Early Access — Limited Beta</div>
-      <h1 class="hero-title">
-        Train smarter.<br>
-        <em>Recover better.</em><br>
-        Race ready.
-      </h1>
-      <p class="hero-sub">
-        Apex is the first AI coach that understands your complete athletic life — runs, rides, gym sessions, sleep, and recovery — and adapts your plan to all of it, automatically.
-      </p>
-      <div class="hero-actions">
-        <button class="btn-primary">Request Early Access</button>
-        <button class="btn-ghost" onclick="scrollToPhone()">Watch Demo →</button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-num">32</div>
-          <div class="stat-label">Week plans</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">4</div>
-          <div class="stat-label">Disciplines</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Adaptations</div>
-        </div>
-      </div>
+    <div class="badge">Early Access · Limited Beta</div>
+    <h1>Train smarter.<br><em>Race ready.</em></h1>
+    <p>The first AI coach that understands your complete athletic life — runs, rides, gym sessions, sleep, and recovery — and adapts your plan to all of it, automatically.</p>
+    <div class="hero-btns">
+      <button class="btn-p">Request Early Access</button>
+      <button class="btn-g" onclick="document.querySelector('.demo-section').scrollIntoView({behavior:'smooth'})">See the Demo ↓</button>
     </div>
-
-```
-<div class="hero-right" id="phone-section">
-  <div class="phone-wrap">
-    <div class="phone-glow"></div>
-    <div class="phone">
-      <!-- Status bar -->
-      <div class="status-bar">
-        <span>9:41</span>
-        <span>▲ ◆ ▮▮</span>
-      </div>
-
-      <!-- Screen container -->
-      <div class="phone-screen">
-        <div class="screens-track" id="track">
-
-          <!-- ══ SCREEN 1: TODAY ══ -->
-          <div class="screen">
-            <div class="s1-header">
-              <div class="s1-greeting">Monday, Apr 7</div>
-              <div class="s1-title">Good morning, Victor</div>
-              <div class="s1-sub">Week 1 of 32 · Foundation Phase</div>
-            </div>
-
-            <!-- Readiness -->
-            <div class="readiness-card">
-              <div class="readiness-label">Today's Readiness</div>
-              <div class="readiness-row">
-                <div class="readiness-score">78<span>/100</span></div>
-                <div class="readiness-metrics">
-                  <div class="rm">HRV <strong>62ms ↑</strong></div>
-                  <div class="rm">RHR <strong>48bpm</strong></div>
-                  <div class="rm">Sleep <strong>7h 20m</strong></div>
-                </div>
-              </div>
-              <div class="readiness-msg">Your HRV is above your 7-day average. Good day for your easy run — keep it truly easy.</div>
-            </div>
-
-            <!-- Today sessions -->
-            <div class="section-label">Today's Sessions</div>
-
-            <div class="session-card featured">
-              <div class="sc-accent" style="background:#c9a55a"></div>
-              <div class="sc-top">
-                <span class="sc-badge" style="background:#2a1f08;color:#c9a55a">Easy Run</span>
-                <span class="sc-time">Any time</span>
-              </div>
-              <div class="sc-name">Foundation Easy · 45 min</div>
-              <div class="sc-detail">Z2 pace — conversational effort. Cadence focus 170–175 spm. Stop if any shin or calf discomfort.</div>
-              <div class="sc-metrics">
-                <div class="sc-metric"><strong>6.0</strong>km target</div>
-                <div class="sc-metric"><strong>6:10–6:45</strong>/km</div>
-                <div class="sc-metric"><strong>&lt;145</strong>bpm HR</div>
-              </div>
-            </div>
-
-            <div class="session-card">
-              <div class="sc-accent" style="background:#4a80c0"></div>
-              <div class="sc-top">
-                <span class="sc-badge" style="background:#0f2040;color:#4a80c0">Strength</span>
-                <span class="sc-time">Evening</span>
-              </div>
-              <div class="sc-name">Injury Prevention Gym · 35 min</div>
-              <div class="sc-detail">Eccentric heel drops 3×15 · Hip thrusts · Tibialis raises · Copenhagen planks</div>
-            </div>
-
-            <button class="log-btn">Log Today's Run →</button>
-
-            <!-- Tomorrow preview -->
-            <div class="section-label">Tomorrow</div>
-            <div class="session-card" style="margin-bottom:20px">
-              <div class="sc-accent" style="background:#50a06a"></div>
-              <div class="sc-top">
-                <span class="sc-badge" style="background:#0f2e1a;color:#50a06a">Zwift</span>
-                <span class="sc-time">Wed</span>
-              </div>
-              <div class="sc-name">Endurance Ride · 45 min</div>
-              <div class="sc-detail">Flat route. HR &lt;145. Non-impact recovery from Monday's run.</div>
-            </div>
-          </div>
-
-          <!-- ══ SCREEN 2: COACH ══ -->
-          <div class="screen" style="display:flex;flex-direction:column;">
-            <div class="coach-header">
-              <div class="coach-avatar">⚡</div>
-              <div class="coach-info">
-                <div class="coach-name">Apex Coach</div>
-                <div class="coach-status">Active — synced 8 min ago</div>
-              </div>
-            </div>
-
-            <div class="chat-area" style="flex:1;padding-bottom:0">
-
-              <div class="msg coach">
-                <div class="msg-bubble">
-                  Morning Victor. I've reviewed last night's Garmin data before your session today.
-                </div>
-                <div class="msg-meta">08:14</div>
-              </div>
-
-              <div class="insight-card">
-                <div class="insight-label">⚡ Readiness insight</div>
-                <div class="insight-text">Your HRV is 62ms — 8% above your 7-day baseline. Resting HR stable at 48bpm. Sleep was good at 7h 20m with solid deep sleep phases. You're well-recovered from the weekend ride.</div>
-              </div>
-
-              <div class="msg user">
-                <div class="msg-bubble">My left calf felt tight on Saturday's ride. Should I still run today?</div>
-                <div class="msg-meta">08:16</div>
-              </div>
-
-              <div class="msg coach">
-                <div class="msg-bubble">Yes — but with modifications. Tightness after a long ride is usually mechanical fatigue, not injury. Given your calf history I'd rather be conservative.</div>
-                <div class="msg-meta">08:16</div>
-              </div>
-
-              <div class="adjustment-card">
-                <div class="adj-header">
-                  <span class="adj-badge">Adjustment</span>
-                  <span class="adj-title">Monday Easy Run</span>
-                </div>
-                <div class="adj-detail">Reduce from 45 min to 30 min. Cut first 800m to a walk. If calf tightens at any point — stop, stretch, finish on foot. Ice for 10 min after.</div>
-                <div class="adj-actions">
-                  <button class="adj-apply">Apply to Plan ✓</button>
-                  <button class="adj-dismiss">Dismiss</button>
-                </div>
-              </div>
-
-              <div class="msg coach" style="margin-bottom:4px">
-                <div class="msg-bubble">If it persists Tuesday morning, we swap Wednesday's Zwift to a full rest and push the week back by one day. Your long-run Sunday is non-negotiable — everything else bends around protecting that.</div>
-                <div class="msg-meta">08:17</div>
-              </div>
-
-              <div class="msg coach" style="margin-bottom:16px">
-                <div class="msg-bubble" style="background:var(--s3)">
-                  <div style="font-size:10px;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;font-weight:600">Pattern detected</div>
-                  Your last two calf issues both occurred in week 2–3 of a new training block after rides over 90km. You're at week 1. I'll monitor this carefully.
-                </div>
-              </div>
-            </div>
-
-            <div class="chat-input-row">
-              <input class="chat-input" placeholder="Ask your coach anything..." />
-              <button class="chat-send">↑</button>
-            </div>
-          </div>
-
-          <!-- ══ SCREEN 3: WEEK ══ -->
-          <div class="screen">
-            <div class="week-header">
-              <div class="week-title-row">
-                <div class="week-title">Week 1</div>
-                <div class="week-phase">Foundation</div>
-              </div>
-              <div class="week-sub">Apr 7–13 · 23.5 km planned</div>
-            </div>
-
-            <!-- Load chart -->
-            <div class="load-chart">
-              <div class="load-chart-label">
-                <span>Training Load</span>
-                <span style="color:var(--green);font-family:'DM Mono',monospace">ACWR 0.94</span>
-              </div>
-              <div class="bars">
-                <div class="bar-wrap">
-                  <div class="bar" style="height:38px;background:linear-gradient(to top,#4a80c0,#2a5080)"></div>
-                  <div class="bar-day">M</div>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar" style="height:22px;background:linear-gradient(to top,#50a06a,#306040)"></div>
-                  <div class="bar-day">T</div>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar" style="height:30px;background:linear-gradient(to top,#4a80c0,#2a5080)"></div>
-                  <div class="bar-day">W</div>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar" style="height:8px;background:var(--s3)"></div>
-                  <div class="bar-day">T</div>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar" style="height:8px;background:var(--s3)"></div>
-                  <div class="bar-day">F</div>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar" style="height:52px;background:linear-gradient(to top,#c9a55a,#8a6d2e)"></div>
-                  <div class="bar-day">S</div>
-                </div>
-                <div class="bar-wrap">
-                  <div class="bar" style="height:24px;background:linear-gradient(to top,#4a80c0,#2a5080)"></div>
-                  <div class="bar-day">S</div>
-                </div>
-              </div>
-              <div class="acwr-line">
-                <span class="acwr-label">Acute:Chronic ratio — safe zone 0.8–1.3</span>
-                <span class="acwr-val">✓ Optimal</span>
-              </div>
-            </div>
-
-            <div class="section-label">This Week</div>
-
-            <div class="week-days">
-              <div class="day-row">
-                <div class="day-dot" style="background:#4a80c0"></div>
-                <div class="day-name">MON</div>
-                <div class="day-content">
-                  <div class="day-type">Easy Run</div>
-                  <div class="day-detail">30 min · coach-adjusted</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km">4.5km</div>
-                  <div class="day-status" style="color:#50a06a">✓</div>
-                </div>
-              </div>
-              <div class="day-row">
-                <div class="day-dot" style="background:#50a06a"></div>
-                <div class="day-name">TUE</div>
-                <div class="day-content">
-                  <div class="day-type">Zwift</div>
-                  <div class="day-detail">45 min · endurance</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km">—</div>
-                  <div class="day-status" style="color:#3a3530">·</div>
-                </div>
-              </div>
-              <div class="day-row" style="background:var(--s2);margin:0 -16px;padding:11px 16px;border-radius:0">
-                <div class="day-dot" style="background:#c9a55a;box-shadow:0 0 6px #c9a55a66"></div>
-                <div class="day-name" style="color:var(--gold)">WED</div>
-                <div class="day-content">
-                  <div class="day-type" style="color:var(--gold)">Easy Run + Strength</div>
-                  <div class="day-detail">20 min + gym</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km" style="color:var(--gold)">3.0km</div>
-                  <div class="day-status" style="color:var(--gold)">→</div>
-                </div>
-              </div>
-              <div class="day-row">
-                <div class="day-dot" style="background:var(--dim)"></div>
-                <div class="day-name">THU</div>
-                <div class="day-content">
-                  <div class="day-type">Rest</div>
-                  <div class="day-detail">Full recovery</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km">—</div>
-                  <div class="day-status" style="color:var(--dim)">·</div>
-                </div>
-              </div>
-              <div class="day-row">
-                <div class="day-dot" style="background:var(--dim)"></div>
-                <div class="day-name">FRI</div>
-                <div class="day-content">
-                  <div class="day-type">Rest</div>
-                  <div class="day-detail">Full recovery</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km">—</div>
-                  <div class="day-status" style="color:var(--dim)">·</div>
-                </div>
-              </div>
-              <div class="day-row">
-                <div class="day-dot" style="background:#c9a55a"></div>
-                <div class="day-name">SAT</div>
-                <div class="day-content">
-                  <div class="day-type">Long Run</div>
-                  <div class="day-detail">70 min · HR cap 155</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km">10.5km</div>
-                  <div class="day-status" style="color:var(--dim)">·</div>
-                </div>
-              </div>
-              <div class="day-row">
-                <div class="day-dot" style="background:#4a80c0"></div>
-                <div class="day-name">SUN</div>
-                <div class="day-content">
-                  <div class="day-type">Easy Shakeout</div>
-                  <div class="day-detail">30 min · very easy</div>
-                </div>
-                <div class="day-right">
-                  <div class="day-km">4.0km</div>
-                  <div class="day-status" style="color:var(--dim)">·</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- end track -->
-
-        <!-- dots -->
-        <div class="screen-dots">
-          <div class="dot active" onclick="goTo(0)"></div>
-          <div class="dot" onclick="goTo(1)"></div>
-          <div class="dot" onclick="goTo(2)"></div>
-        </div>
-      </div><!-- end phone-screen -->
-    </div><!-- end phone -->
-  </div><!-- end phone-wrap -->
-
-  <!-- Screen selector -->
-  <div class="screen-selector">
-    <button class="sel-btn active" onclick="goTo(0)">📅 Today</button>
-    <button class="sel-btn" onclick="goTo(1)">⚡ AI Coach</button>
-    <button class="sel-btn" onclick="goTo(2)">📊 Week View</button>
+    <div class="stats">
+      <div><div class="stat-n">32</div><div class="stat-l">Week Plans</div></div>
+      <div><div class="stat-n">4</div><div class="stat-l">Disciplines</div></div>
+      <div><div class="stat-n">∞</div><div class="stat-l">Adaptations</div></div>
+    </div>
   </div>
-</div><!-- end hero-right -->
-```
-
-  </div><!-- end hero -->
 </section>
 
-<!-- FEATURES -->
+<section class="demo-section">
+  <div class="sec-hd">
+    <div class="sec-lbl">Interactive Demo</div>
+    <div class="sec-ttl">See how Apex coaches you</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="showTab(0)">📅 Today</button>
+    <button class="tab" onclick="showTab(1)">⚡ AI Coach</button>
+    <button class="tab" onclick="showTab(2)">📊 Week View</button>
+  </div>
 
-<section class="features">
-  <div class="features-inner">
-    <div class="features-label">Why Apex is different</div>
-    <div class="features-grid">
-      <div class="feature-item">
-        <div class="feature-icon">🧠</div>
-        <div class="feature-name">Genuinely adaptive AI</div>
-        <div class="feature-desc">The coach sees your full history — injuries from 8 weeks ago, HRV trends, how you respond to load. Not a chatbot. A coach.</div>
+  <!-- TODAY -->
+  <div class="panel on" id="p0">
+    <div class="wrap">
+      <div class="r-card">
+        <div class="r-lbl">Today's Readiness</div>
+        <div class="r-row">
+          <div class="r-score">78<sup>/100</sup></div>
+          <div class="r-mets">
+            <div class="r-met">HRV <strong>62ms ↑</strong></div>
+            <div class="r-met">RHR <strong>48 bpm</strong></div>
+            <div class="r-met">Sleep <strong>7h 20m</strong></div>
+          </div>
+        </div>
+        <div class="r-msg">Your HRV is above your 7-day average. Good day for your easy run — keep it truly easy.</div>
       </div>
-      <div class="feature-item">
-        <div class="feature-icon">⌚</div>
-        <div class="feature-name">Watch-native data</div>
-        <div class="feature-desc">Direct integration with Garmin, Coros, and Apple Watch. Running dynamics, HRV, sleep — all informing your plan automatically.</div>
+      <div class="plbl">Today · Monday Apr 7 · Week 1 of 32</div>
+      <div class="scard feat">
+        <div class="sc-top">
+          <span class="sc-badge" style="background:#201800;color:#c9a55a">Easy Run</span>
+          <span class="sc-time">Any time</span>
+        </div>
+        <div class="sc-nm">Foundation Easy · 45 min</div>
+        <div class="sc-dt">Z2 pace — conversational effort. Cadence focus 170–175 spm. Stop if any shin or calf discomfort.</div>
+        <div class="sc-mets">
+          <div class="sc-m"><strong>6.0</strong>km target</div>
+          <div class="sc-m"><strong>6:10–6:45</strong>/km</div>
+          <div class="sc-m"><strong>&lt;145</strong>bpm HR</div>
+        </div>
       </div>
-      <div class="feature-item">
-        <div class="feature-icon">🚴</div>
-        <div class="feature-name">Multi-sport, finally</div>
-        <div class="feature-desc">Your Saturday 120km ride reduces Sunday's run. Your gym session counts. All load modelled together, not in silos.</div>
+      <div class="scard" style="border-left-color:var(--blue)">
+        <div class="sc-top">
+          <span class="sc-badge" style="background:#0c2038;color:#4a80c0">Strength</span>
+          <span class="sc-time">Evening</span>
+        </div>
+        <div class="sc-nm">Injury Prevention Gym · 35 min</div>
+        <div class="sc-dt">Eccentric heel drops 3×15 · Hip thrusts · Tibialis raises · Copenhagen planks</div>
       </div>
-      <div class="feature-item">
-        <div class="feature-icon">🛡️</div>
-        <div class="feature-name">Injury intelligence</div>
-        <div class="feature-desc">Pattern recognition across your full training history. The coach flags risk before you feel it — not after you're already hurt.</div>
+      <button class="log-btn">Log Today's Run →</button>
+      <div class="plbl" style="margin-top:22px">Tomorrow</div>
+      <div class="scard" style="border-left-color:var(--green)">
+        <div class="sc-top">
+          <span class="sc-badge" style="background:#0c2818;color:#50a06a">Zwift</span>
+          <span class="sc-time">Tue</span>
+        </div>
+        <div class="sc-nm">Endurance Ride · 45 min</div>
+        <div class="sc-dt">Flat route. HR &lt;145. Non-impact active recovery from Monday's run.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COACH -->
+  <div class="panel" id="p1">
+    <div style="max-width:460px;margin:0 auto">
+      <div class="c-hd">
+        <div class="c-av">⚡</div>
+        <div>
+          <div class="c-nm">Apex Coach</div>
+          <div class="c-st">Active — synced 8 min ago</div>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="msg c">
+          <div class="bbl">Morning Victor. I've reviewed last night's Garmin data before your session today.</div>
+          <div class="mt">08:14</div>
+        </div>
+        <div class="ins">
+          <div class="ins-l">⚡ Readiness Insight</div>
+          <div class="ins-t">HRV is 62ms — 8% above your 7-day baseline. Resting HR stable at 48bpm. Sleep was 7h 20m with solid deep sleep phases. You're well-recovered from Saturday's long ride.</div>
+        </div>
+        <div class="msg u">
+          <div class="bbl">My left calf felt tight on Saturday's ride. Should I still run today?</div>
+          <div class="mt" style="text-align:right">08:16</div>
+        </div>
+        <div class="msg c">
+          <div class="bbl">Yes — but with modifications. Tightness after a long ride is usually mechanical fatigue, not injury. Given your calf history I'd rather be conservative.</div>
+          <div class="mt">08:16</div>
+        </div>
+        <div class="adj">
+          <div class="adj-tp">
+            <span class="adj-pill">Adjustment</span>
+            <span class="adj-nm">Monday Easy Run</span>
+          </div>
+          <div class="adj-tx">Reduce from 45 min to 30 min. Cut first 800m to a walk. If calf tightens at any point — stop, stretch, finish on foot. Ice for 10 min after.</div>
+          <div class="adj-bts">
+            <button class="btn-apply" id="applyBtn" onclick="applyAdj()">Apply to Plan ✓</button>
+            <button class="btn-dis">Dismiss</button>
+          </div>
+        </div>
+        <div class="msg c">
+          <div class="bbl">If it persists Tuesday morning, we swap Wednesday's Zwift to a full rest and push the week back one day. Your long-run Sunday is non-negotiable — everything else bends around protecting that.</div>
+          <div class="mt">08:17</div>
+        </div>
+        <div class="pat">
+          <div class="pat-l">🔍 Pattern Detected</div>
+          <div class="pat-t">Your last two calf issues both occurred in weeks 2–3 of a new training block after rides over 90km. You're at week 1. I'll monitor this closely.</div>
+        </div>
+      </div>
+      <div class="cin">
+        <input class="cinput" placeholder="Ask your coach anything…">
+        <button class="csend">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK -->
+  <div class="panel" id="p2">
+    <div class="wrap">
+      <div class="w-top">
+        <div>
+          <div class="w-wk">Week 1 of 32</div>
+          <div class="w-sub">Apr 7–13 · 22.5 km planned</div>
+        </div>
+        <div class="w-ph">Foundation</div>
+      </div>
+      <div class="lcard">
+        <div class="l-top">
+          <div class="l-lbl">Training Load</div>
+          <div class="acwr"><div class="acwr-d"></div>ACWR 0.94 · Optimal</div>
+        </div>
+        <div class="bars">
+          <div class="bcol"><div class="bar" style="height:42%;background:linear-gradient(to top,var(--blue),#2a5080)"></div><div class="bd">M</div></div>
+          <div class="bcol"><div class="bar" style="height:24%;background:linear-gradient(to top,var(--green),#2a6040)"></div><div class="bd">T</div></div>
+          <div class="bcol"><div class="bar" style="height:32%;background:linear-gradient(to top,var(--blue),#2a5080)"></div><div class="bd">W</div></div>
+          <div class="bcol"><div class="bar" style="height:8%;background:var(--s3)"></div><div class="bd">T</div></div>
+          <div class="bcol"><div class="bar" style="height:8%;background:var(--s3)"></div><div class="bd">F</div></div>
+          <div class="bcol"><div class="bar" style="height:100%;background:linear-gradient(to top,var(--gold),var(--gold2))"></div><div class="bd">S</div></div>
+          <div class="bcol"><div class="bar" style="height:28%;background:linear-gradient(to top,var(--blue),#2a5080)"></div><div class="bd">S</div></div>
+        </div>
+        <div class="l-bot"><span>Safe zone 0.8–1.3</span><span class="l-tot">22.5 km</span></div>
+      </div>
+      <div class="dlist">
+        <div class="drow td">
+          <div class="ddot" style="background:var(--gold);box-shadow:0 0 6px #c9a55a66"></div>
+          <div class="dd" style="color:var(--gold)">MON</div>
+          <div class="dinfo">
+            <div class="dtype" style="color:var(--gold)">Easy Run <span style="font-size:9px;background:var(--gold3);color:var(--gold);border:1px solid var(--gold2);border-radius:3px;padding:1px 5px;margin-left:4px;font-weight:700">TODAY</span></div>
+            <div class="dsub">30 min · coach-adjusted</div>
+          </div>
+          <div class="dr"><div class="dkm">4.5km</div><div class="dst" style="color:var(--green)">✓</div></div>
+        </div>
+        <div class="drow">
+          <div class="ddot" style="background:var(--green)"></div><div class="dd">TUE</div>
+          <div class="dinfo"><div class="dtype">Zwift</div><div class="dsub">45 min · endurance</div></div>
+          <div class="dr"><div class="dkm">—</div><div class="dst" style="color:var(--dim)">·</div></div>
+        </div>
+        <div class="drow">
+          <div class="ddot" style="background:var(--blue)"></div><div class="dd">WED</div>
+          <div class="dinfo"><div class="dtype">Easy Run + Strength</div><div class="dsub">20 min + gym 35 min</div></div>
+          <div class="dr"><div class="dkm">3.0km</div><div class="dst" style="color:var(--dim)">·</div></div>
+        </div>
+        <div class="drow">
+          <div class="ddot" style="background:var(--dim)"></div><div class="dd">THU</div>
+          <div class="dinfo"><div class="dtype" style="color:var(--muted)">Rest</div><div class="dsub">Full recovery</div></div>
+          <div class="dr"><div class="dkm">—</div><div class="dst" style="color:var(--dim)">·</div></div>
+        </div>
+        <div class="drow">
+          <div class="ddot" style="background:var(--dim)"></div><div class="dd">FRI</div>
+          <div class="dinfo"><div class="dtype" style="color:var(--muted)">Rest</div><div class="dsub">Full recovery</div></div>
+          <div class="dr"><div class="dkm">—</div><div class="dst" style="color:var(--dim)">·</div></div>
+        </div>
+        <div class="drow">
+          <div class="ddot" style="background:var(--gold)"></div><div class="dd">SAT</div>
+          <div class="dinfo"><div class="dtype">Long Run</div><div class="dsub">70 min · HR cap 155bpm</div></div>
+          <div class="dr"><div class="dkm">10.5km</div><div class="dst" style="color:var(--dim)">·</div></div>
+        </div>
+        <div class="drow">
+          <div class="ddot" style="background:var(--blue)"></div><div class="dd">SUN</div>
+          <div class="dinfo"><div class="dtype">Easy Shakeout</div><div class="dsub">30 min · very easy</div></div>
+          <div class="dr"><div class="dkm">4.0km</div><div class="dst" style="color:var(--dim)">·</div></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DEVICE STRIP -->
+<section class="feats">
+  <div class="sec-hd" style="padding-top:0">
+    <div class="sec-lbl">Why Apex</div>
+    <div class="sec-ttl">Built different</div>
+  </div>
+  <div class="fgrid">
+    <div class="feat"><div class="fi">🧠</div><div class="fn">Genuinely adaptive AI</div><div class="fd">Sees your full history — injuries, HRV trends, how you respond to load. Not a rule engine. A coach.</div></div>
+    <div class="feat"><div class="fi">⌚</div><div class="fn">Watch-native data</div><div class="fd">Direct Garmin, Coros and Apple Watch integration. Running dynamics and HRV inform your plan automatically.</div></div>
+    <div class="feat"><div class="fi">🚴</div><div class="fn">Multi-sport, finally</div><div class="fd">Saturday's 120km ride reduces Sunday's run. Your gym sessions count. All load modelled together.</div></div>
+    <div class="feat"><div class="fi">🛡️</div><div class="fn">Injury intelligence</div><div class="fd">Pattern recognition across your full training history. Flags risk before you feel it — not after.</div></div>
+  </div>
+</section>
 
-<div class="devices">
-  <div class="devices-label">Connects with</div>
-  <div class="device-logos">
-    <div class="device-logo">Garmin</div>
-    <div class="device-logo">Coros</div>
-    <div class="device-logo">Apple Watch</div>
-    <div class="device-logo">Polar</div>
-    <div class="device-logo">Strava</div>
+<div class="devs">
+  <div class="devs-lbl">Connects with</div>
+  <div class="dpills">
+    <div class="dp">Garmin</div><div class="dp">Coros</div><div class="dp">Apple Watch</div><div class="dp">Polar</div><div class="dp">Strava</div>
   </div>
 </div>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="footer-brand">AP<span>E</span>X</div>
-  <div class="footer-tagline">The AI coach for the complete athlete</div>
-  <div class="footer-note">Prototype · March 2026 · Confidential</div>
+  <div class="flogo">AP<span>E</span>X</div>
+  <div class="fr"><div>The AI coach for the complete athlete</div><div style="margin-top:3px;color:var(--dim)">Prototype · March 2026 · Confidential</div></div>
 </footer>
 
 <script>
-  let current = 0;
-
-  function goTo(n) {
-    current = n;
-    const track = document.getElementById('track');
-    track.style.transform = `translateX(-${n * 375}px)`;
-    document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===n));
-    document.querySelectorAll('.sel-btn').forEach((b,i) => b.classList.toggle('active', i===n));
-  }
-
-  function scrollToPhone() {
-    document.getElementById('phone-section').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  // Touch swipe on phone
-  const phone = document.querySelector('.phone-screen');
-  let startX = 0;
-  phone.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
-  phone.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - startX;
-    if (dx < -40 && current < 2) goTo(current + 1);
-    if (dx > 40 && current > 0) goTo(current - 1);
-  }, {passive:true});
-
-  // Apply button demo interaction
-  document.querySelector('.adj-apply').addEventListener('click', function() {
-    this.textContent = '✓ Applied';
-    this.style.background = '#0f2e1a';
-    this.style.color = '#50a06a';
-    this.style.borderColor = '#1a4a2e';
-    this.closest('.adjustment-card').style.borderColor = '#1a4a2e';
-  });
+function showTab(n){
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i===n));
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===n));
+  document.querySelector('.demo-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function applyAdj(){
+  var b=document.getElementById('applyBtn');
+  b.textContent='✓ Applied to Plan';
+  b.classList.add('applied');
+  b.disabled=true;
+}
 </script>
-
 </body>
 </html>
